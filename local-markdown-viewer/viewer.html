@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Markdown Viewer</title>
+  <link rel="stylesheet" href="viewer.css">
+  <style>
+    html, body { margin: 0; }
+    #drop {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--mdv-bg); color: var(--mdv-fg);
+      font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Segoe UI", Meiryo, sans-serif;
+    }
+    #drop .box {
+      text-align: center; padding: 48px 56px;
+      border: 2px dashed var(--mdv-border); border-radius: 14px;
+      transition: border-color .15s, background .15s;
+    }
+    #drop.drag .box { border-color: var(--mdv-accent); background: var(--mdv-code-bg); }
+    #drop h1 { font-size: 1.3em; margin: 0 0 6px; }
+    #drop p { color: var(--mdv-muted); margin: 0 0 22px; font-size: .95em; }
+    #pick {
+      display: inline-block; cursor: pointer;
+      background: var(--mdv-accent); color: #fff;
+      padding: 9px 20px; border-radius: 8px; font-size: .95em; font-weight: 600;
+    }
+    #pick:hover { filter: brightness(1.07); }
+    #file { display: none; }
+    #drop.hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div id="drop">
+    <div class="box">
+      <h1>Markdown を表示</h1>
+      <p>.md ファイルをここにドロップ、または選んでください</p>
+      <label id="pick" for="file">ファイルを選ぶ</label>
+      <input id="file" type="file" accept=".md,.markdown,.mdown,.mkd,text/markdown,text/plain">
+    </div>
+  </div>
+  <div class="mdv-root" id="root" style="display:none">
+    <article class="markdown-body" id="out"></article>
+  </div>
+  <script src="lib/marked.umd.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

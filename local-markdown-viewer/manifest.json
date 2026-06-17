@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Local Markdown Viewer",
+  "version": "1.0.0",
+  "description": "ローカルの .md / .markdown ファイルを開くと自動で整形表示します。ドラッグ&ドロップ表示にも対応。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    },
+    "default_title": "Markdownビューワーを開く"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["file:///*.md", "file:///*.markdown", "file:///*.mdown", "file:///*.mkd"],
+      "js": ["lib/marked.umd.js", "content.js"],
+      "css": ["viewer.css"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["viewer.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
